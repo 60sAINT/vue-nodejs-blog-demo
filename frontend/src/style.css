@@ -1,0 +1,49 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f7fa; color: #333; }
+a { color: inherit; text-decoration: none; }
+
+/* 通用卡片 */
+.card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+/* 通用按钮 */
+.btn { border: none; border-radius: 6px; padding: 7px 16px; cursor: pointer; font-size: 14px; transition: opacity .15s; }
+.btn:hover { opacity: .85; }
+.btn-primary { background: #6366f1; color: white; }
+.btn-secondary { background: #f3f4f6; color: #374151; }
+.btn-danger { background: #fee2e2; color: #dc2626; }
+.btn-sm { padding: 4px 10px; font-size: 13px; }
+
+/* 通用输入框 */
+.input { border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 12px; font-size: 14px; width: 100%; outline: none; font-family: inherit; }
+.input:focus { border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99,102,241,.15); }
+
+/* 代码块 */
+.code-block { background: #1e1e2e; color: #cdd6f4; border-radius: 8px; padding: 16px; font-family: 'Fira Code', 'Cascadia Code', monospace; font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre; }
+
+/* Tab 导航 */
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid #e5e7eb; margin-bottom: 20px; }
+.tab { padding: 8px 16px; cursor: pointer; font-size: 14px; color: #6b7280; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .15s; }
+.tab:hover { color: #374151; }
+.tab.active { color: #6366f1; border-bottom-color: #6366f1; font-weight: 600; }
+
+/* 侧边栏布局 */
+.sidebar-layout { display: flex; gap: 20px; }
+.sidebar { width: 200px; shrink: 0; }
+.sidebar-item { display: block; padding: 8px 12px; border-radius: 6px; font-size: 14px; color: #555; cursor: pointer; margin-bottom: 2px; }
+.sidebar-item:hover { background: #f3f4f6; }
+.sidebar-item.active { background: #eef2ff; color: #6366f1; font-weight: 600; }
+.content-area { flex: 1; min-width: 0; }
+
+/* 知识点卡片 */
+.lesson-card { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.lesson-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1f2937; }
+.lesson-desc { color: #6b7280; font-size: 14px; margin-bottom: 16px; line-height: 1.6; }
+.lesson-compare { background: #f0fdf4; border-left: 3px solid #22c55e; padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; color: #166534; margin-bottom: 16px; }
+.lesson-qa { background: #fef9c3; border-left: 3px solid #eab308; padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; color: #713f12; margin-top: 12px; }
+
+/* 可编辑代码区 */
+.editor-area { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.editor-label { font-size: 12px; color: #9ca3af; margin-bottom: 4px; font-weight: 600; letter-spacing: .05em; }
+textarea.code-edit { background: #1e1e2e; color: #cdd6f4; border: 1px solid #3f3f5a; border-radius: 8px; padding: 14px; font-family: 'Fira Code', monospace; font-size: 13px; line-height: 1.6; width: 100%; resize: vertical; min-height: 160px; outline: none; }
+textarea.code-edit:focus { border-color: #6366f1; }
+.preview-box { border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; min-height: 160px; background: #fafafa; font-size: 14px; }

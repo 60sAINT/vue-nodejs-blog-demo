@@ -1,0 +1,28 @@
+import{a as l,c as i,b as e,F as p,f as m,k as o,t as n,e as c,w as k,v as h,n as I,r as b,q as T,z as v}from"./index-D-09D9Dn.js";const O={style:{display:"flex","flex-direction":"column",gap:"20px"}},w={class:"tabs"},N=["onClick"],P={key:0,class:"lesson-card"},z={key:1,class:"lesson-card"},j={style:{margin:"16px 0"}},C={style:{"font-weight":"600","font-size":"14px",color:"#1f2937"}},S={style:{"font-size":"13px",color:"#6b7280"}},_={key:2,class:"lesson-card"},q={class:"editor-area"},E={class:"preview-box"},V={key:0,style:{"font-size":"13px",color:"#9ca3af"}},D=`// Node.js 单线程 + 非阻塞 I/O 示例
+const fs = require('fs')
+
+console.log('1. 开始')  // 同步，立即执行
+
+// 异步 I/O - 不阻塞主线程
+fs.readFile('file.txt', (err, data) => {
+  console.log('3. 文件读取完成')  // I/O 完成后执行
+})
+
+console.log('2. 继续执行')  // 同步，不等待 I/O
+
+// 输出顺序：1 → 2 → 3
+// 如果是同步读取（readFileSync），会阻塞在第2步
+// 这就是"非阻塞 I/O"的意义`,L={__name:"EventLoop",setup(F){const g=[{id:"basic",label:"基础概念"},{id:"phases",label:"事件循环阶段"},{id:"tasks",label:"宏任务/微任务"}],r=b("basic"),f=[{name:"timers",desc:"执行 setTimeout / setInterval 回调",color:"#6366f1"},{name:"pending callbacks",desc:"执行上一轮延迟的 I/O 回调",color:"#8b5cf6"},{name:"idle, prepare",desc:"内部使用",color:"#a78bfa"},{name:"poll（轮询）",desc:"获取新的 I/O 事件，执行 I/O 回调（核心阶段）",color:"#0891b2"},{name:"check",desc:"执行 setImmediate 回调（Node.js 独有）",color:"#059669"},{name:"close callbacks",desc:'执行关闭事件回调（如 socket.on("close")）',color:"#d97706"}],u=b(`console.log('1. 同步代码')
+
+setTimeout(() => console.log('5. setTimeout（宏任务）'), 0)
+
+Promise.resolve()
+  .then(() => console.log('3. Promise.then（微任务）'))
+  .then(() => console.log('4. Promise.then 链（微任务）'))
+
+process.nextTick(() => console.log('2. nextTick（优先级最高的微任务）'))
+
+console.log('1.5 同步代码结束')
+
+// 输出顺序：
+// 1 → 1.5 → 2(nextTick) → 3(Promise) → 4(Promise) → 5(setTimeout)`),a=b([]);function y(){a.value=[];let x=0;const s=(t,d)=>{a.value.push({order:++x,msg:t,color:d})};s("同步代码执行","#374151"),Promise.resolve().then(()=>s("Promise.then（微任务 1）","#dc2626")).then(()=>s("Promise.then 链（微任务 2）","#dc2626")),setTimeout(()=>s("setTimeout 0ms（宏任务）","#2563eb"),0),setTimeout(()=>s("setTimeout 100ms（宏任务）","#7c3aed"),100),s("同步代码结束","#374151")}return(x,s)=>(l(),i("div",O,[e("div",w,[(l(),i(p,null,m(g,t=>e("div",{key:t.id,class:T(["tab",{active:r.value===t.id}]),onClick:d=>r.value=t.id},n(t.label),11,N)),64))]),r.value==="basic"?(l(),i("div",P,[s[1]||(s[1]=e("div",{class:"lesson-title"},"Node.js 是单线程还是多线程？",-1)),s[2]||(s[2]=e("div",{class:"lesson-desc"},[e("strong",null,"JS 执行是单线程"),o("（一次只执行一段代码），但 Node.js 底层（libuv）是多线程的，用于处理 I/O 操作。"),e("br"),o(" 事件循环（Event Loop）让单线程 JS 能处理大量并发请求。 ")],-1)),s[3]||(s[3]=e("div",{class:"lesson-qa"},[o("❓ 面试题：Node.js 是单线程的，为什么能处理高并发？"),e("br"),o(' 答：Node.js 的 JS 执行是单线程，但 I/O 操作（文件读写、网络请求）交给底层多线程处理。通过事件循环，当 I/O 完成时回调被放入队列，JS 线程再执行回调。这是"非阻塞 I/O"模型。')],-1)),e("pre",{class:"code-block",style:{"margin-top":"12px"}},n(D))])):c("",!0),r.value==="phases"?(l(),i("div",z,[s[4]||(s[4]=e("div",{class:"lesson-title"},"事件循环的 6 个阶段",-1)),s[5]||(s[5]=e("div",{class:"lesson-desc"},[o(" Node.js 事件循环比浏览器多了 "),e("code",null,"setImmediate"),o(" 阶段，执行顺序有所不同。 ")],-1)),e("div",j,[(l(),i(p,null,m(f,(t,d)=>e("div",{key:d,style:{display:"flex","align-items":"flex-start",gap:"12px","margin-bottom":"12px"}},[e("div",{style:v(`background:${t.color};color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;`)},n(d+1),5),e("div",null,[e("p",C,n(t.name),1),e("p",S,n(t.desc),1)])])),64))]),s[6]||(s[6]=e("div",{class:"lesson-qa"},[o("❓ 面试题：setTimeout(fn, 0) 和 setImmediate 哪个先执行？"),e("br"),o(" 答：在主模块中不确定（取决于系统）；在 I/O 回调中，setImmediate 先执行（check 阶段在 timers 阶段之前）。")],-1))])):c("",!0),r.value==="tasks"?(l(),i("div",_,[s[9]||(s[9]=e("div",{class:"lesson-title"},"宏任务 vs 微任务",-1)),s[10]||(s[10]=e("div",{class:"lesson-desc"},[o(" 每次事件循环迭代：先执行所有"),e("strong",null,"微任务"),o("（Promise.then、queueMicrotask），再执行下一个"),e("strong",null,"宏任务"),o("。 ")],-1)),e("div",q,[e("div",null,[s[7]||(s[7]=e("div",{class:"editor-label"},"CODE — 猜输出顺序",-1)),k(e("textarea",{class:"code-edit","onUpdate:modelValue":s[0]||(s[0]=t=>u.value=t),rows:"16"},null,512),[[h,u.value]])]),e("div",null,[s[8]||(s[8]=e("div",{class:"editor-label"},"PREVIEW — 点击运行查看顺序",-1)),e("div",E,[e("button",{class:"btn btn-primary btn-sm",onClick:y,style:{"margin-bottom":"10px"}},"▶ 运行演示"),(l(!0),i(p,null,m(a.value,(t,d)=>(l(),i("div",{key:d,style:v(`padding:3px 8px;margin-bottom:3px;border-radius:4px;font-size:13px;font-family:monospace;background:${t.color}15;color:${t.color};`)},n(t.order)+". "+n(t.msg),5))),128)),a.value.length===0?(l(),i("p",V,"点击运行查看执行顺序...")):c("",!0)])])]),s[11]||(s[11]=I('<div style="overflow-x:auto;margin-top:16px;"><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f3f4f6;"><th style="padding:8px;text-align:left;border:1px solid #e5e7eb;">类型</th><th style="padding:8px;text-align:left;border:1px solid #e5e7eb;">包含</th><th style="padding:8px;text-align:left;border:1px solid #e5e7eb;">执行时机</th></tr></thead><tbody><tr><td style="padding:8px;border:1px solid #e5e7eb;color:#dc2626;font-weight:600;">微任务</td><td style="padding:8px;border:1px solid #e5e7eb;font-family:monospace;">Promise.then, queueMicrotask, process.nextTick*</td><td style="padding:8px;border:1px solid #e5e7eb;">每个宏任务执行完后，立即清空</td></tr><tr><td style="padding:8px;border:1px solid #e5e7eb;color:#2563eb;font-weight:600;">宏任务</td><td style="padding:8px;border:1px solid #e5e7eb;font-family:monospace;">setTimeout, setInterval, setImmediate, I/O</td><td style="padding:8px;border:1px solid #e5e7eb;">事件循环各阶段</td></tr></tbody></table></div>',1))])):c("",!0)]))}};export{L as default};
